@@ -139,11 +139,16 @@ Two things worth knowing about the pkgdown gate, both learned the hard way:
 - **There is no `.lintr`**, so lintr's defaults apply, including the **80-character** limit.
   ⚠️ The family runs 80, 100, 120 and 135 in different repos. Read `.lintr` — or its absence.
 - **`testthat` edition 3.** Test files are `test-*.R` with a hyphen.
-- **A file this package copies into a study for the analyst to edit carries a stamp:** the
-  package, its version and the sha256 of the text copied, as `hvtiRtemplates`' jobs do (`<!--
-  hvtiRtemplates: <template> <version> sha256:<hash> -->`). Keep every text the package has
-  shipped, so an upgrade can find the base an analyst started from. Code called at render
-  time needs no stamp: `renv.lock` and the run record keep the installed commit.
+- **A file this package copies into a study for the analyst to edit carries a stamp:** a
+  comment, in the file's own syntax, naming this package, its version and the sha256 of the
+  text copied, as hvtiRtemplates' jobs carry
+  `<!-- hvtiRtemplates: <template> <version> sha256:<hash> -->` (in an R file,
+  `# hvtiRbootstrap: <file> <version> sha256:<hash>`). Keep every text the package has
+  shipped, as hvtiRtemplates' `inst/extdata/template-history.rds` does (rebuilt by
+  `dev/template-history/build.R` at every bump), so an upgrade can find the base the analyst
+  started from. Output the package generates, rather than text it copies, needs none. Code
+  called at render time needs no stamp: `renv.lock` keeps the installed commit (or the CRAN
+  version), and the run record keeps the package versions and the lockfile's hash.
 
 ## Gotchas
 
