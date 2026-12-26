@@ -18,7 +18,9 @@ expect_provenance_record <- function(p) {
   testthat::expect_true(is.character(p$sha) && length(p$sha) == 1L)
   testthat::expect_true(is.character(p$method) && length(p$method) >= 1L)
   testthat::expect_true(is.integer(p$seed) && length(p$seed) == 1L)
-  testthat::expect_true(is.character(p$rng_kind) && length(p$rng_kind) == 3L)
+  # RNGkind() has three kinds to R 4.6 and four from R 4.7.0, which adds
+  # binom.kind; a screen from before the record carries three NA.
+  testthat::expect_true(is.character(p$rng_kind) && length(p$rng_kind) >= 3L)
   testthat::expect_true(inherits(p$time, "POSIXct") && length(p$time) == 1L)
 }
 
@@ -44,6 +46,8 @@ test_that("boot_select(), boot_predict_ci() and boot_bag() emit the record", {
   expect_provenance_record(r$provenance)
   expect_identical(r$provenance$method, "percentile")
   expect_identical(r$provenance$seed, NA_integer_)
+  expect_identical(r$provenance$rng_kind, RNGkind())
+  expect_identical(r$control$rng_kind, RNGkind())
 })
 
 test_that("a screen from before the record gets NA, not today's facts", {
